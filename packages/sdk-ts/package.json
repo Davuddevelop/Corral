@@ -1,7 +1,7 @@
 {
   "name": "@agentguard/sdk-ts",
   "version": "0.1.0",
-  "description": "AgentGuard TypeScript SDK — governance middleware for Claude AI agents",
+  "description": "Governance middleware for Claude AI agents — enforce policies on every tool call",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -17,12 +17,44 @@
       }
     }
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "governance",
+    "claude",
+    "anthropic",
+    "policy",
+    "middleware",
+    "tool-use",
+    "audit",
+    "llm",
+    "safety"
+  ],
+  "author": "AgentGuard Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Davuddevelop/Corral"
+  },
+  "homepage": "https://github.com/Davuddevelop/Corral#readme",
+  "bugs": {
+    "url": "https://github.com/Davuddevelop/Corral/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "dependencies": {
     "js-yaml": "^4.1.0",
