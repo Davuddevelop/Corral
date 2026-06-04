@@ -1,0 +1,44 @@
+rules:
+  # 1. Allow all database reads
+  - name: allow-reads
+    action: allow
+    tool: read_*
+    reason: "Read operations are always allowed"
+
+  # 2. Block all deletions — too dangerous for an AI to do automatically
+  - name: block-deletes
+    action: block
+    tool: delete_*
+    reason: "Deletions are not permitted without manual intervention"
+
+  # 3. Block emails to external domains (checked BEFORE the allow rule below)
+  - name: block-external-email
+    action: block
+    tool: send_email
+    condition: "to.includes('external')"
+    reason: "Emails to external domains are not allowed"
+
+  # 4. Allow emails to internal domains (only reached if rule 3 didn't match)
+  - name: allow-internal-email
+    action: allow
+    tool: send_email
+    reason: "Internal emails are allowed"
+
+  # 5. Large payments need a human to approve them
+  - name: require-approval-large-payment
+    action: require_approval
+    tool: process_payment
+    condition: "amount > 500"
+    reason: "Payments over $500 require human approval"
+
+  # 6. Small payments are fine automatically
+  - name: allow-small-payment
+    action: allow
+    tool: process_payment
+    reason: "Payments under $500 are automatically approved"
+
+  # 7. Default: block anything else not explicitly listed above
+  - name: default-deny
+    action: block
+    tool: "*"
+    reason: "No matching policy rule found — blocked by default"
