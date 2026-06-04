@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.local
+agentguard-audit.db
+__pycache__/
+*.pyc
+.venv/
+packages/dashboard/dist/
+*.tsbuildinfo
+.DS_Store
